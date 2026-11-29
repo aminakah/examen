@@ -1,0 +1,8 @@
+# Profil bootstrap : à activer UNE SEULE FOIS, en complément de tp
+#   SPRING_PROFILES_ACTIVE=tp,bootstrap
+# Il active le composant BootstrapAdminRunner (@Profile("bootstrap")), qui lit les variables
+# temporaires BOOTSTRAP_ADMIN_NAME, BOOTSTRAP_ADMIN_EMAIL et BOOTSTRAP_ADMIN_PASSWORD.
+# Après réussite : arrêter l'application, retirer ce profil et ces variables, redémarrer avec tp seul.
+logging:
+  level:
+    com.groupeisi.tprest.config.BootstrapAdminRunner: INFO

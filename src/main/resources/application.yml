@@ -1,0 +1,49 @@
+# Configuration commune. Aucun secret ici : tout vient des variables d'environnement.
+# Une variable indispensable absente ou vide empêche le démarrage (voir RequiredSettings).
+spring:
+  application:
+    name: tp-rest-api
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    hikari:
+      data-source-properties:
+        # Le détail serveur peut contenir la ligne refusée (dont le hachage) : jamais dans les journaux
+        logServerErrorDetail: false
+  jpa:
+    open-in-view: false
+    hibernate:
+      # Hors profil tp : aucune modification automatique du schéma
+      ddl-auto: none
+  jackson:
+    deserialization:
+      # Un champ inconnu (ex. "role" à l'inscription, "id" dans un corps) => 400
+      fail-on-unknown-properties: true
+      # "role": 1 ou "1" ne doit pas être interprété comme un rang de l'énumération
+      fail-on-numbers-for-enums: true
+    mapper:
+      # Un prix doit être un nombre JSON, pas une chaîne
+      allow-coercion-of-scalars: false
+  mvc:
+    problemdetails:
+      enabled: false
+
+app:
+  jwt:
+    secret-base64: ${JWT_SECRET_BASE64}
+    ttl-seconds: ${JWT_TTL_SECONDS}
+
+# Swagger désactivé par défaut, activé dans le profil tp
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+  override-with-generic-response: false
+
+server:
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-exception: false
