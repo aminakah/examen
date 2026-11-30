@@ -10,7 +10,6 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 
-/** Écrit les erreurs de Spring Security au même format JSON que le GlobalExceptionHandler. */
 @Component
 public class JsonErrorWriter {
 

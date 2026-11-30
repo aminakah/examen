@@ -5,7 +5,6 @@ import org.springframework.context.annotation.Configuration;
 
 import java.time.Clock;
 
-/** Horloge injectable : permet de tester l'expiration des tokens avec une horloge contrôlée. */
 @Configuration
 public class ClockConfig {
 

@@ -17,11 +17,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
-/**
- * Règles métier des comptes. Les DTO reçus sont déjà normalisés et validés (Bean Validation) ;
- * le service vérifie l'unicité de l'email (message lisible) et hache les mots de passe
- * bruts avec BCrypt. La contrainte unique PostgreSQL couvre les écritures concurrentes.
- */
 @Service
 @Transactional
 public class UserService {
@@ -36,12 +31,10 @@ public class UserService {
         this.passwordEncoder = passwordEncoder;
     }
 
-    /** Inscription publique : le serveur attribue toujours USER. */
     public UserResponse register(RegisterRequest request) {
         return UserResponse.from(createAccount(request.name(), request.email(), request.password(), Role.USER));
     }
 
-    /** Création par un ADMIN : USER ou ADMIN. */
     public UserResponse create(UserCreateRequest request) {
         return UserResponse.from(createAccount(request.name(), request.email(), request.password(), request.role()));
     }
@@ -57,7 +50,6 @@ public class UserService {
     }
 
     public UserResponse update(Long id, UserUpdateRequest request) {
-        // Contrôles avant toute modification : le compte reste inchangé en cas de refus.
         if (request.isPasswordProvided() && request.getPassword() == null) {
             throw new FieldValidationException("password", "Le mot de passe ne peut pas être null lorsqu'il est fourni");
         }
@@ -71,7 +63,6 @@ public class UserService {
         if (request.isPasswordProvided()) {
             user.setPasswordHash(passwordEncoder.encode(request.getPassword()));
         }
-        // Password omis : le hachage existant est conservé tel quel (jamais re-haché).
         return UserResponse.from(userRepository.saveAndFlush(user));
     }
 
@@ -80,12 +71,6 @@ public class UserService {
         userRepository.delete(user);
     }
 
-    /**
-     * Initialisation du premier ADMIN (profil bootstrap).
-     *
-     * @return true si le compte a été créé, false si un ADMIN existait déjà (aucune modification)
-     * @throws IllegalStateException si aucun ADMIN n'existe mais que l'email est déjà pris
-     */
     public boolean bootstrapAdmin(UserCreateRequest request) {
         if (userRepository.existsByRole(Role.ADMIN)) {
             return false;

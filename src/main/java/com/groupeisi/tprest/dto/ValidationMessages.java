@@ -1,6 +1,5 @@
 package com.groupeisi.tprest.dto;
 
-/** Messages et expressions communs aux DTO. */
 public final class ValidationMessages {
 
     private ValidationMessages() {
@@ -11,7 +10,6 @@ public final class ValidationMessages {
     public static final String EMAIL_REQUIRED = "L'email est obligatoire";
     public static final String EMAIL_FORMAT = "Le format de l'email est invalide";
     public static final String EMAIL_SIZE = "L'email doit contenir au plus 254 caractères";
-    /** Exige au moins un point dans le domaine, en plus des règles de @Email. */
     public static final String EMAIL_REGEXP = "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$";
     public static final String PASSWORD_REQUIRED = "Le mot de passe est obligatoire";
     public static final String ROLE_REQUIRED = "Le rôle est obligatoire (USER ou ADMIN)";

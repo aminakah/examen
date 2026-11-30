@@ -8,15 +8,9 @@ import org.springframework.core.env.Environment;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Refuse de démarrer si un réglage indispensable manque ou est vide. Ce contrôle est nécessaire :
- * lors de la liaison de spring.datasource.*, Spring Boot conserve le texte "${DB_PASSWORD}" si la
- * variable est absente, et un serveur PostgreSQL configuré en "trust" accepterait la connexion.
- */
 @Configuration
 public class RequiredSettings {
 
-    /** Propriété Spring -> variable d'environnement à citer dans le message. */
     private static final Map<String, String> REQUIRED = new LinkedHashMap<>();
 
     static {
@@ -27,8 +21,8 @@ public class RequiredSettings {
         REQUIRED.put("app.jwt.ttl-seconds", "JWT_TTL_SECONDS");
     }
 
-    /** Exécuté avant la création de tout bean, donc avant la connexion à la base. */
     @Bean
+    // sans ce contrôle, Spring garde le texte "${DB_PASSWORD}" si la variable manque
     public static BeanFactoryPostProcessor requiredSettingsCheck(Environment environment) {
         return beanFactory -> check(environment);
     }
@@ -38,7 +32,7 @@ public class RequiredSettings {
             String value;
             try {
                 value = environment.getProperty(property);
-            } catch (IllegalArgumentException e) { // ${VARIABLE} non résolue
+            } catch (IllegalArgumentException e) {
                 value = null;
             }
             if (value == null || value.isBlank() || value.contains("${")) {

@@ -1,8 +1,6 @@
-# Build
 target/
 !.mvn/wrapper/maven-wrapper.jar
 
-# Secrets et configuration locale (ne jamais versionner)
 .env
 .env.*
 !.env.example
@@ -10,7 +8,6 @@ target/
 application-local.yml
 application-local.properties
 
-# IDE / OS
 .idea/
 *.iml
 .vscode/

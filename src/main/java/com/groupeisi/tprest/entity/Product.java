@@ -10,7 +10,6 @@ import org.hibernate.annotations.Check;
 
 import java.math.BigDecimal;
 
-/** Produit. Le prix est un NUMERIC(12,2) : aucune perte de précision. */
 @Entity
 @Table(name = "product")
 @Check(name = "ck_product_price_positive", constraints = "price > 0")

@@ -15,7 +15,6 @@ import java.util.List;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/** Logique du profil bootstrap, exécutée contre PostgreSQL avec des variables simulées. */
 class BootstrapAdminIT extends AbstractIntegrationTest {
 
     @Autowired Validator validator;

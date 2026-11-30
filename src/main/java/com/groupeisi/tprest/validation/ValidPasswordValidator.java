@@ -7,7 +7,7 @@ import java.nio.charset.StandardCharsets;
 
 public class ValidPasswordValidator implements ConstraintValidator<ValidPassword, String> {
 
-    /** BCrypt ne prend en compte que 72 octets : au-delà, Spring Security refuse de hacher. */
+    // BCrypt ignore ce qui dépasse 72 octets
     private static final int BCRYPT_MAX_BYTES = 72;
 
     @Override

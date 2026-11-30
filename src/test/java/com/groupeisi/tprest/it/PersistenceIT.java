@@ -22,10 +22,6 @@ import java.util.Base64;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-/**
- * Tests PostgreSQL directs, sans passer par l'API ni par le contrôle préalable du service :
- * mapping, contraintes et persistance.
- */
 @SpringBootTest
 @ActiveProfiles("test")
 class PersistenceIT {

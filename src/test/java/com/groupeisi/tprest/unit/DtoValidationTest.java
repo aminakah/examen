@@ -21,7 +21,6 @@ import java.util.stream.Collectors;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/** Règles de validation et de normalisation des DTO (cas valides, invalides et limites). */
 public class DtoValidationTest {
 
     private static ValidatorFactory factory;
@@ -49,8 +48,6 @@ public class DtoValidationTest {
         return new ProductRequest(name, description, price == null ? null : new BigDecimal(price));
     }
 
-    // --- Noms -----------------------------------------------------------------------------
-
     @Test
     void nameIsStrippedBeforeLengthCheckAndStored() {
         ProductRequest p = product("   Clavier   ", null, "1");
@@ -73,13 +70,10 @@ public class DtoValidationTest {
         assertThat(invalidFields(product("x".repeat(101), null, "1"))).containsExactly("name");
     }
 
-    // --- Email ----------------------------------------------------------------------------
-
     @Test
     void emailIsStrippedAndLowercasedIndependentlyOfLocale() {
         RegisterRequest r = new RegisterRequest("Awa", "  AWA.DIOP@Example.COM ", "password1");
         assertThat(r.email()).isEqualTo("awa.diop@example.com");
-        // "I" en minuscule doit donner "i" même avec une locale turque
         java.util.Locale previous = java.util.Locale.getDefault();
         try {
             java.util.Locale.setDefault(java.util.Locale.forLanguageTag("tr-TR"));
@@ -110,8 +104,6 @@ public class DtoValidationTest {
         assertThat(invalidFields(new RegisterRequest("Awa", null, "password1"))).containsExactly("email");
     }
 
-    // --- Mot de passe ---------------------------------------------------------------------
-
     @Test
     void passwordBoundaries() {
         assertThat(invalidFields(new RegisterRequest("Awa", "a@example.com", "x".repeat(8)))).isEmpty();
@@ -133,11 +125,9 @@ public class DtoValidationTest {
     void passwordKeepsSpacesAndCountsUnicodeCharacters() {
         RegisterRequest r = new RegisterRequest("Awa", "a@example.com", "  mot de passe  ");
         assertThat(r.password()).isEqualTo("  mot de passe  ");
-        // 8 caractères Unicode dont des émojis (2 unités UTF-16 chacun) : valide
         String emoji8 = "😀😀😀😀abcd";
         assertThat(emoji8.codePointCount(0, emoji8.length())).isEqualTo(8);
         assertThat(invalidFields(new RegisterRequest("Awa", "a@example.com", emoji8))).isEmpty();
-        // 7 caractères Unicode mais 8 unités UTF-16 : invalide
         String emoji7 = "😀abcdef";
         assertThat(invalidFields(new RegisterRequest("Awa", "a@example.com", emoji7))).containsExactly("password");
     }
@@ -152,16 +142,12 @@ public class DtoValidationTest {
         assertThat(u.isPasswordProvided()).isTrue();
     }
 
-    // --- Rôle -----------------------------------------------------------------------------
-
     @Test
     void roleIsRequiredOnAdminCreateAndUpdate() {
         assertThat(invalidFields(new UserCreateRequest("Awa", "a@example.com", "password1", null))).containsExactly("role");
         assertThat(invalidFields(new UserUpdateRequest("Awa", "a@example.com", null))).containsExactly("role");
         assertThat(invalidFields(new UserCreateRequest("Awa", "a@example.com", "password1", Role.ADMIN))).isEmpty();
     }
-
-    // --- Description ----------------------------------------------------------------------
 
     @Test
     void descriptionBoundaries() {
@@ -170,8 +156,6 @@ public class DtoValidationTest {
         assertThat(invalidFields(product("Clavier", "d".repeat(1000), "1"))).isEmpty();
         assertThat(invalidFields(product("Clavier", "d".repeat(1001), "1"))).containsExactly("description");
     }
-
-    // --- Prix -----------------------------------------------------------------------------
 
     @ParameterizedTest
     @ValueSource(strings = {"0.01", "1", "12.34", "12.3", "9999999999.99"})

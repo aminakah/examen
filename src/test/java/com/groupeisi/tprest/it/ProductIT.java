@@ -60,7 +60,6 @@ class ProductIT extends AbstractIntegrationTest {
                 .andExpect(jsonPath("$.description", is("AZERTY")))
                 .andExpect(jsonPath("$.price", is(0.01)));
 
-        // description absente lors d'un PUT : acceptée (devient null)
         putAs(adminToken, "/api/products/" + id, "{\"name\":\"Clavier pro\",\"price\":1}")
                 .andExpect(status().isOk()).andExpect(jsonPath("$.description").doesNotExist());
 
@@ -165,7 +164,7 @@ class ProductIT extends AbstractIntegrationTest {
         getAs(userToken, "/api/products/999999").andExpect(status().isNotFound());
         putAs(adminToken, "/api/products/999999", valid).andExpect(status().isNotFound());
         deleteAs(adminToken, "/api/products/999999").andExpect(status().isNotFound());
-        assertThat(productRepository.count()).isZero(); // PUT ne crée rien
+        assertThat(productRepository.count()).isZero();
 
         getAs(userToken, "/api/products/abc").andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.errors.id").exists());

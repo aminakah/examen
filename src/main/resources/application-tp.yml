@@ -1,14 +1,10 @@
-# Profil du TP : SPRING_PROFILES_ACTIVE=tp
 spring:
   jpa:
     hibernate:
-      # update : crée les tables absentes et ajoute les colonnes manquantes, sans jamais
-      # supprimer les données existantes (contrairement à create / create-drop).
       ddl-auto: update
 
 app:
   jwt:
-    # 900 secondes = 15 minutes (surchargé par JWT_TTL_SECONDS)
     ttl-seconds: ${JWT_TTL_SECONDS:900}
 
 springdoc:

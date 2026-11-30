@@ -7,7 +7,6 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-/** Métadonnées OpenAPI et schéma de sécurité bearerAuth (HTTP, bearer, JWT). */
 @Configuration
 public class OpenApiConfig {
 

@@ -17,11 +17,6 @@ import java.util.Comparator;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/**
- * Création du premier ADMIN, uniquement avec le profil "bootstrap" (désactivé par défaut).
- * Mêmes validations (Bean Validation) et même hachage BCrypt que les autres créations.
- * Aucun endpoint public ni mot de passe par défaut.
- */
 @Component
 @Profile("bootstrap")
 public class BootstrapAdminRunner implements ApplicationRunner {
@@ -47,7 +42,6 @@ public class BootstrapAdminRunner implements ApplicationRunner {
         UserCreateRequest request = new UserCreateRequest(name, email, password, Role.ADMIN);
         Set<ConstraintViolation<UserCreateRequest>> violations = validator.validate(request);
         if (!violations.isEmpty()) {
-            // Seuls le nom du champ et la règle sont affichés, jamais la valeur.
             String details = violations.stream()
                     .sorted(Comparator.comparing(v -> v.getPropertyPath().toString()))
                     .map(v -> v.getPropertyPath() + " : " + v.getMessage())

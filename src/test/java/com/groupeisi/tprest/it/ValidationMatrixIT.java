@@ -21,13 +21,8 @@ import static org.hamcrest.Matchers.is;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
-/**
- * Tableau X.3 du sujet appliqué à chaque route d'écriture : inscription, POST et PUT utilisateur,
- * POST et PUT produit. Chaque refus vérifie aussi que la base n'a pas changé.
- */
 class ValidationMatrixIT extends AbstractIntegrationTest {
 
-    /** Marqueur : le champ est retiré du corps JSON. */
     private static final String ABSENT = "<absent>";
     private static final String EMAIL_254 = DtoValidationTest.EMAIL_254;
 

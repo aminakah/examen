@@ -1,6 +1,3 @@
-# Profil des tests d'intégration : base PostgreSQL SÉPARÉE de la démonstration (tp_rest_test).
-# Le mot de passe vient de TEST_DB_PASSWORD ; la clé JWT est générée aléatoirement à chaque exécution
-# (voir AbstractIntegrationTest). Aucun secret n'est écrit ici.
 spring:
   datasource:
     url: ${TET_DB_URL:jdbc:postgresql://localhost:5432/tp_rest_test}
@@ -8,7 +5,6 @@ spring:
     password: ${TEST_DB_PASSWORD}
   jpa:
     hibernate:
-      # Base jetable dédiée aux tests : schéma recréé à chaque lancement
       ddl-auto: create-drop
 
 app:

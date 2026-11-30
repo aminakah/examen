@@ -136,10 +136,8 @@ class UserIT extends AbstractIntegrationTest {
 
     @Test
     void updateConflictsAndOwnEmail() throws Exception {
-        // Conserver son propre email : OK
         putAs(adminToken, "/api/users/" + user.getId(), updateBody("User Renommé", " USER@example.com", "USER"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.name", is("User Renommé")));
-        // Email d'un autre compte (après normalisation) : 409 sans modification
         putAs(adminToken, "/api/users/" + user.getId(), updateBody("Autre nom", "Admin@Example.com ", "ADMIN"))
                 .andExpect(status().isConflict());
         User after = userRepository.findById(user.getId()).orElseThrow();
@@ -220,9 +218,9 @@ class UserIT extends AbstractIntegrationTest {
                 postAs(adminToken, "/api/users", createBody("Nom", "x@example.com", "SecretVisible9", "USER"))
                         .andReturn().getResponse().getContentAsString(),
                 postAs(adminToken, "/api/users", createBody("Nom", "x@example.com", "SecretVisible9", "USER"))
-                        .andReturn().getResponse().getContentAsString(), // 409
+                        .andReturn().getResponse().getContentAsString(),
                 postAs(adminToken, "/api/users", createBody("N", "y@example.com", "SecretVisible9", "USER"))
-                        .andReturn().getResponse().getContentAsString() // 400
+                        .andReturn().getResponse().getContentAsString()
         }) {
             assertThat(body).doesNotContain(hash, "SecretVisible9", "password\":", "passwordHash", "$2a$");
         }

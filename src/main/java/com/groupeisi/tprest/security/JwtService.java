@@ -13,10 +13,6 @@ import java.time.Instant;
 import java.util.Base64;
 import java.util.Date;
 
-/**
- * Émission et vérification des JWT HS256.
- * Sujet = identifiant stable de l'utilisateur ; claims iat et exp. Aucun secret dans le token.
- */
 @Service
 public class JwtService {
 
@@ -53,12 +49,6 @@ public class JwtService {
                 .compact();
     }
 
-    /**
-     * Vérifie signature, algorithme et expiration puis retourne l'identifiant du sujet.
-     * Les tokens non signés (alg=none) sont refusés par parseSignedClaims.
-     *
-     * @throws JwtException si le token est invalide, altéré, non signé, mal formé ou expiré
-     */
     public Long extractUserId(String token) {
         Jws<Claims> jws = Jwts.parser()
                 .verifyWith(key)

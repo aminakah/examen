@@ -69,7 +69,6 @@ class SecurityIT extends AbstractIntegrationTest {
 
     @Test
     void expiredTokenIs401() throws Exception {
-        // Horloge contrôlée : token émis il y a 901 secondes, donc expiré
         Clock past = Clock.fixed(Instant.now().minusSeconds(jwtProperties.ttlSeconds() + 1), ZoneOffset.UTC);
         String expired = new JwtService(jwtProperties, past).generateToken(admin.getId());
         getAs(expired, "/api/products")
@@ -83,18 +82,15 @@ class SecurityIT extends AbstractIntegrationTest {
         Map<String, Object> body = Map.of("name", "Écran", "price", 100);
         Map<String, Object> userBody = Map.of("name", "Nom", "email", "n@example.com", "password", "password1", "role", "USER");
 
-        // Lecture produits : USER et ADMIN
         getAs(userToken, "/api/products").andExpect(status().isOk());
         getAs(adminToken, "/api/products").andExpect(status().isOk());
         getAs(userToken, "/api/products/" + p.getId()).andExpect(status().isOk());
 
-        // Écriture produits : ADMIN seulement
         postAs(userToken, "/api/products", body).andExpect(status().isForbidden()).andExpect(jsonPath("$.status", is(403)));
         putAs(userToken, "/api/products/" + p.getId(), body).andExpect(status().isForbidden());
         deleteAs(userToken, "/api/products/" + p.getId()).andExpect(status().isForbidden());
         assertThat(productRepository.findById(p.getId()).orElseThrow().getName()).isEqualTo("Souris");
 
-        // Utilisateurs : ADMIN seulement, même pour consulter son propre compte
         getAs(userToken, "/api/users").andExpect(status().isForbidden());
         getAs(userToken, "/api/users/" + user.getId()).andExpect(status().isForbidden());
         postAs(userToken, "/api/users", userBody).andExpect(status().isForbidden());
@@ -180,7 +176,6 @@ class SecurityIT extends AbstractIntegrationTest {
         MvcResult denied = mvc.perform(get("/api/users")).andExpect(status().isUnauthorized()).andReturn();
         assertThat(denied.getRequest().getSession(false)).isNull();
 
-        // Un appel suivant sans token n'est pas authentifié (pas d'état conservé)
         mvc.perform(get("/api/users")).andExpect(status().isUnauthorized());
     }
 

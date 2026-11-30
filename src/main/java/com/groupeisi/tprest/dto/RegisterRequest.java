@@ -10,10 +10,6 @@ import jakarta.validation.constraints.Size;
 
 import static com.groupeisi.tprest.dto.ValidationMessages.*;
 
-/**
- * Inscription publique. Aucun champ "role" : sa présence est refusée (400) car les champs
- * inconnus sont rejetés (spring.jackson.deserialization.fail-on-unknown-properties=true).
- */
 @Schema(description = "Inscription d'un compte USER")
 public record RegisterRequest(
         @Schema(example = "Awa Diop", minLength = 2, maxLength = 100)
@@ -32,7 +28,6 @@ public record RegisterRequest(
     public RegisterRequest {
         name = Normalizer.strip(name);
         email = Normalizer.email(email);
-        // password conservé tel quel
     }
 
     @Override

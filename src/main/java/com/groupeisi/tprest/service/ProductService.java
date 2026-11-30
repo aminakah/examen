@@ -38,7 +38,6 @@ public class ProductService {
         return ProductResponse.from(getOrThrow(id));
     }
 
-    /** PUT : ne crée jamais un produit absent (404). */
     public ProductResponse update(Long id, ProductRequest request) {
         Product product = getOrThrow(id);
         product.setName(request.name());

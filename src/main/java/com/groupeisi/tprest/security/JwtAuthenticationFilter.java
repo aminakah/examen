@@ -18,15 +18,9 @@ import org.springframework.web.filter.OncePerRequestFilter;
 import java.io.IOException;
 import java.util.List;
 
-/**
- * Lit "Authorization: Bearer <token>", vérifie le JWT puis recharge le compte en base pour
- * appliquer son rôle ACTUEL (compte supprimé => non authentifié => 401 ; rôle rétrogradé
- * => droits perdus dès la requête suivante). Aucune session n'est créée. Le token n'est jamais journalisé.
- */
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
-    /** Attribut de requête lu par l'entry point pour préciser le message 401. */
     public static final String AUTH_ERROR_ATTRIBUTE = "tp.auth.error";
     private static final String BEARER_PREFIX = "Bearer ";
 

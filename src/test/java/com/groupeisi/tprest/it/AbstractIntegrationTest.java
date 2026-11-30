@@ -27,10 +27,6 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 
-/**
- * Base des tests d'intégration : contexte Spring complet (configuration de sécurité réelle)
- * sur la base PostgreSQL de test (profil test). La clé JWT est générée aléatoirement.
- */
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")

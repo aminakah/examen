@@ -26,7 +26,7 @@ import java.net.URI;
 @RestController
 @RequestMapping("/api/auth")
 @Tag(name = "Authentification", description = "Opérations publiques : inscription et connexion")
-@SecurityRequirements // explicitement publiques : aucun token requis
+@SecurityRequirements
 public class AuthController {
 
     private final UserService userService;

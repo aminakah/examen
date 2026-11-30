@@ -9,10 +9,6 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
-/**
- * Nombre maximal de décimales d'un BigDecimal, sans arrondi ni suppression des zéros :
- * 1.230 a 3 décimales et est donc refusé avec value = 2.
- */
 @Documented
 @Constraint(validatedBy = MaxScaleValidator.class)
 @Target({ElementType.FIELD, ElementType.METHOD, ElementType.PARAMETER, ElementType.RECORD_COMPONENT})

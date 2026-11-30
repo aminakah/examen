@@ -1,5 +1,3 @@
--- Inspection du schéma créé par Hibernate (ddl-auto=update) :
---   psql -U tp_api -d tp_rest -f sql/03_inspect_schema.sql
 \d app_user
 \d product
 

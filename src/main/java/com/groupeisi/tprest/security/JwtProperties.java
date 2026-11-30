@@ -5,10 +5,6 @@ import jakarta.validation.constraints.Positive;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
-/**
- * Configuration JWT externalisée (JWT_SECRET_BASE64, JWT_TTL_SECONDS).
- * Sans valeur, l'application refuse de démarrer.
- */
 @Validated
 @ConfigurationProperties(prefix = "app.jwt")
 public record JwtProperties(

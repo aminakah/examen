@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-/** 401 JSON : token absent, invalide, expiré ou compte supprimé. */
 @Component
 public class RestAuthenticationEntryPoint implements AuthenticationEntryPoint {
 

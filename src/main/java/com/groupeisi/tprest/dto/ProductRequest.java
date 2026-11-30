@@ -13,7 +13,6 @@ import java.math.BigDecimal;
 
 import static com.groupeisi.tprest.dto.ValidationMessages.*;
 
-/** Création et modification d'un produit (description facultative, absente ou null). */
 @Schema(description = "Données d'un produit")
 public record ProductRequest(
         @Schema(example = "Clavier", minLength = 2, maxLength = 100)
@@ -33,6 +32,5 @@ public record ProductRequest(
 
     public ProductRequest {
         name = Normalizer.strip(name);
-        // description non modifiée et jamais tronquée
     }
 }

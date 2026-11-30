@@ -6,7 +6,6 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import java.time.Instant;
 import java.util.Map;
 
-/** Format commun de toutes les erreurs (contrôleurs et Spring Security). */
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Schema(description = "Erreur", example = "{\"status\":400,\"message\":\"Données invalides\","
         + "\"errors\":{\"price\":\"Le prix doit être strictement positif\"},"

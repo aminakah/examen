@@ -10,10 +10,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 
-/**
- * Compte utilisateur. Table "app_user" car "user" est un mot réservé PostgreSQL.
- * L'email est stocké normalisé (trim + minuscules) et unique en base.
- */
 @Entity
 @Table(name = "app_user",
         uniqueConstraints = @UniqueConstraint(name = User.EMAIL_UNIQUE_CONSTRAINT, columnNames = "email"))
@@ -31,7 +27,6 @@ public class User {
     @Column(nullable = false, length = 254)
     private String email;
 
-    /** Hachage BCrypt (60 caractères). Jamais exposé dans une réponse. */
     @Column(name = "password_hash", nullable = false, length = 100)
     private String passwordHash;
 
@@ -61,7 +56,6 @@ public class User {
 
     @Override
     public String toString() {
-        // Volontairement sans passwordHash
         return "User{id=" + id + ", email='" + email + "', role=" + role + "}";
     }
 }

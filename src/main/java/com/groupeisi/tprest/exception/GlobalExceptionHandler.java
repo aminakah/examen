@@ -28,10 +28,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/**
- * Centralise les erreurs au format {status, message, errors, path, timestamp}.
- * Ne renvoie jamais de valeur reçue (mot de passe), de détail SQL ni de trace technique.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 
@@ -104,10 +100,6 @@ public class GlobalExceptionHandler {
         return build(HttpStatus.CONFLICT, ex.getMessage(), Map.of("email", ex.getMessage()), req);
     }
 
-    /**
-     * Seule la violation de la contrainte unique sur l'email devient un 409 « email » ;
-     * les autres erreurs d'intégrité ne sont pas confondues avec un conflit d'email.
-     */
     @ExceptionHandler(DataIntegrityViolationException.class)
     public ResponseEntity<ErrorResponse> handleIntegrity(DataIntegrityViolationException ex, HttpServletRequest req) {
         if (isEmailUniqueViolation(ex)) {
@@ -132,12 +124,10 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponse> handleOther(Exception ex, HttpServletRequest req) {
-        // Journal technique sans corps de requête ; la réponse reste générique.
         log.error("Erreur interne sur {} {}", req.getMethod(), req.getRequestURI(), ex);
         return build(HttpStatus.INTERNAL_SERVER_ERROR, "Erreur interne du serveur", null, req);
     }
 
-    /** Classe SQLState 22 : donnée refusée par PostgreSQL (ex. caractère nul dans un texte). */
     private static boolean isInvalidData(DataIntegrityViolationException ex) {
         return ex.getMostSpecificCause() instanceof java.sql.SQLException sql
                 && sql.getSQLState() != null && sql.getSQLState().startsWith("22");

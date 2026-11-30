@@ -39,7 +39,6 @@ class AuthIT extends AbstractIntegrationTest {
         assertThat(saved.getPasswordHash()).startsWith("$2").isNotEqualTo("  mot de passe ");
         assertThat(passwordEncoder.matches("  mot de passe ", saved.getPasswordHash())).isTrue();
 
-        // Connexion possible avec le mot de passe exact (espaces compris)
         postAs(null, "/api/auth/login", Map.of("email", "AWA.DIOP@example.com ", "password", "  mot de passe "))
                 .andExpect(status().isOk());
         postAs(null, "/api/auth/login", Map.of("email", "awa.diop@example.com", "password", "mot de passe"))

@@ -8,7 +8,6 @@ import org.springframework.stereotype.Component;
 
 import java.io.IOException;
 
-/** 403 JSON : token valide mais rôle insuffisant. */
 @Component
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
 

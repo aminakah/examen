@@ -12,10 +12,6 @@ import jakarta.validation.constraints.Size;
 
 import static com.groupeisi.tprest.dto.ValidationMessages.*;
 
-/**
- * Modification d'un utilisateur par un ADMIN. Classe (et non record) pour distinguer
- * un password omis (hachage conservé) d'un password explicitement null (400).
- */
 @Schema(description = "Modification d'un utilisateur (password facultatif : omis = inchangé)")
 public class UserUpdateRequest {
 
@@ -60,7 +56,7 @@ public class UserUpdateRequest {
     public void setRole(Role role) { this.role = role; }
     public String getPassword() { return password; }
 
-    /** Appelé par Jackson dès que la clé "password" est présente, même avec la valeur null. */
+    // Jackson appelle ce setter même si password vaut null
     public void setPassword(String password) {
         this.password = password;
         this.passwordProvided = true;

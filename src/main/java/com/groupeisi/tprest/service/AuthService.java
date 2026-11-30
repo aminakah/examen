@@ -19,7 +19,7 @@ public class AuthService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
-    /** Hachage factice : un email inconnu coûte le même temps qu'un mauvais mot de passe. */
+    // même temps de réponse si l'email est inconnu
     private final String dummyHash;
 
     public AuthService(UserRepository userRepository, PasswordEncoder passwordEncoder, JwtService jwtService) {
@@ -31,13 +31,12 @@ public class AuthService {
 
     @Transactional(readOnly = true)
     public LoginResponse login(LoginRequest request) {
-        // request.email() est déjà normalisé ; le mot de passe est comparé sans modification.
         Optional<User> user = userRepository.findByEmail(request.email());
         String hash = user.map(User::getPasswordHash).orElse(dummyHash);
         boolean matches;
         try {
             matches = passwordEncoder.matches(request.password(), hash);
-        } catch (IllegalArgumentException e) { // ex. mot de passe > 72 octets
+        } catch (IllegalArgumentException e) {
             matches = false;
         }
         if (user.isEmpty() || !matches) {
